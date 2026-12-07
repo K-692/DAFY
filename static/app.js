@@ -19,7 +19,7 @@ async function api(path, method = "GET", data) {
       body: data && JSON.stringify(data),
     });
   } catch {
-    throw Object.assign(new Error("DAFY isn’t running on this computer."), { offline: true });
+    throw Object.assign(new Error("Can’t connect to DAFY on this computer."), { offline: true });
   }
   const result = response.status === 204 ? null : await response.json().catch(() => ({}));
   if (!response.ok) throw new Error(result.error || "Something went wrong. Try again.");
@@ -36,7 +36,7 @@ function sayError(error) {
   if (!error.offline) return;
   const help = document.createElement("a");
   help.href = "https://github.com/K-692/DAFY#run-it";
-  help.textContent = "How to start it";
+  help.textContent = "How to set it up";
   $("message").append(" ", help);
 }
 
