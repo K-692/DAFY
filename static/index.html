@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>DAFY</title>
+  <meta name="description" content="Download Anything From YouTube, as MP4, MP3 or WAV.">
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>DAFY</h1>
+      <p>Download Anything From YouTube</p>
+    </header>
+
+    <form id="link-form">
+      <input id="link" type="text" inputmode="url" placeholder="Drop a YouTube link" aria-label="YouTube link"
+             aria-describedby="message" autocomplete="off" autocapitalize="off" spellcheck="false" autofocus>
+    </form>
+    <p id="message" role="status"></p>
+
+    <form id="video" hidden>
+      <div id="preview"></div>
+      <h2 id="title"></h2>
+      <p id="byline"></p>
+      <div id="options"></div>
+      <button id="download"><span id="download-label"></span></button>
+      <button id="cancel" type="button" hidden>Cancel</button>
+    </form>
+  </main>
+</body>
+</html>
